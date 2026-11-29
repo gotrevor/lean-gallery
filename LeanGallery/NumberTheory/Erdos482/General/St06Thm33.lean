@@ -242,14 +242,14 @@ theorem st06_thm33_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2)
       -- su(2j+1) via acrux
       have hsu1 : su a b (1 / 2) ε m (2 * j + 1)
           = 2 * k * (m * 2 ^ j + ⌊t * (2 : ℝ) ^ j / 2⌋) + (m + l) * 2 ^ j + ⌊t * (2 : ℝ) ^ j⌋ + k := by
-        rw [su_succ, if_pos ⟨j, two_mul j⟩, ih]
+        rw [su_succ, ite_eq_left ⟨j, two_mul j⟩, ih]
         exact st06_thm33_acrux t ht1 ht2 (2 ^ j) (hone j) m l k hm hl0 hlm hk
           ⌊t * (2 : ℝ) ^ j / 2⌋ ⌊t * (2 : ℝ) ^ j⌋ hB hB' hC hC' a ha
       -- su(2(j+1)) via bcrux
       have hsu2 : su a b (1 / 2) ε m (2 * (j + 1))
           = 2 * m * 2 ^ j + ⌊t * (2 : ℝ) ^ j⌋ := by
         rw [show 2 * (j + 1) = (2 * j + 1) + 1 from by ring, su_succ,
-          if_neg (by simp [parity_simps]), hsu1]
+          ite_eq_right (by simp [parity_simps]), hsu1]
         exact st06_thm33_bcrux t ht1 ht2 (2 ^ j) (hone j) m l k hm hl0 hlm hk
           ⌊t * (2 : ℝ) ^ j / 2⌋ ⌊t * (2 : ℝ) ^ j⌋ hB hB' hC hC' ε hεlo hεhi a b ha hb
       -- align with the closed form at j+1
@@ -266,7 +266,7 @@ theorem st06_thm33_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2)
     rw [hsR]; exact Int.floor_le _
   have hC' : t * ((2 ^ j : ℤ) : ℝ) < ⌊t * (2 : ℝ) ^ j⌋ + 1 := by
     rw [hsR]; exact Int.lt_floor_add_one _
-  rw [su_succ, if_pos ⟨j, two_mul j⟩, hA j]
+  rw [su_succ, ite_eq_left ⟨j, two_mul j⟩, hA j]
   exact st06_thm33_acrux t ht1 ht2 (2 ^ j) (hone j) m l k hm hl0 hlm hk
     ⌊t * (2 : ℝ) ^ j / 2⌋ ⌊t * (2 : ℝ) ^ j⌋ hB hB' hC hC' a ha
 

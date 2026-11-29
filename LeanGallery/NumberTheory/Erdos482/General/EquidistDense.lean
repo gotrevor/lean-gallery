@@ -71,7 +71,7 @@ theorem isEquidistributed_dense {X : Type*} [TopologicalSpace X] [CompactSpace X
   have hInt0 : ∫ y, g y ∂μ = 0 := tendsto_nhds_unique (hx g) hlim0
   have hReal : ∫ y, f y ∂μ > 0 := by
     have hcs : HasCompactSupport (f : X → ℝ) := HasCompactSupport.of_compactSpace _
-    exact Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+    exact Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (μ := μ) (f := (f : X → ℝ)) (x := p) f.continuous hcs
       (fun y => (hfIcc y).1) (by rw [hfp]; norm_num)
   have hcast : ∫ y, g y ∂μ = ((∫ y, f y ∂μ : ℝ) : ℂ) := by

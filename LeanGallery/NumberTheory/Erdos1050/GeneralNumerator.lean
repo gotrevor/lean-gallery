@@ -213,7 +213,7 @@ lemma factor_clearG {q : ℤ} (hq : 2 ≤ |q|) {j l : ℕ} (hlj : l ≠ j) :
   have hqne : (q : ℝ) ≠ 0 := qcast_ne_zero hq
   rw [zfacG]
   rcases lt_or_gt_of_ne hlj with hlt | hgt
-  · rw [if_pos hlt]
+  · rw [ite_eq_left hlt]
     have hmm : max j l - min j l = j - l := by omega
     have hd1 : 1 ≤ j - l := by omega
     have ha1 : (q : ℝ) ^ (j - l) - 1 ≠ 0 := sub_ne_zero.mpr (qcast_pow_ne_one hq hd1)
@@ -225,7 +225,7 @@ lemma factor_clearG {q : ℤ} (hq : 2 ≤ |q|) {j l : ℕ} (hlj : l ≠ j) :
     rw [hmm, hdiv]
     push_cast
     field_simp
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     have hmm : max j l - min j l = l - j := by omega
     have hd1 : 1 ≤ l - j := by omega
     have ha1 : (q : ℝ) ^ (l - j) - 1 ≠ 0 := sub_ne_zero.mpr (qcast_pow_ne_one hq hd1)

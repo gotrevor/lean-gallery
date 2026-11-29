@@ -77,7 +77,7 @@ lemma Delta_lt_top_iff (X : Set ℕ) : Delta X < ⊤ ↔ ∃ d, EvGapLe X d := b
   constructor
   · intro hlt
     by_contra hcon
-    have : Delta X = ⊤ := by unfold Delta; rw [dif_neg hcon]
+    have : Delta X = ⊤ := by unfold Delta; rw [dite_eq_right hcon]
     rw [this] at hlt; exact lt_irrefl _ hlt
   · rintro ⟨d, hd⟩
     have : Delta X ≤ (d : ℕ∞) := (Delta_le_nat_iff X d).mpr hd
@@ -95,8 +95,8 @@ lemma Delta_congr {X Y : Set ℕ} (h : ∀ d, EvGapLe X d ↔ EvGapLe Y d) : Del
   have hcond : (∃ d, EvGapLe X d) ↔ ∃ d, EvGapLe Y d :=
     ⟨fun ⟨d, hd⟩ => ⟨d, (h d).mp hd⟩, fun ⟨d, hd⟩ => ⟨d, (h d).mpr hd⟩⟩
   by_cases hc : ∃ d, EvGapLe X d
-  · rw [dif_pos hc, dif_pos (hcond.mp hc), hset]
-  · rw [dif_neg hc, dif_neg (fun hh => hc (hcond.mpr hh))]
+  · rw [dite_eq_left hc, dite_eq_left (hcond.mp hc), hset]
+  · rw [dite_eq_right hc, dite_eq_right (fun hh => hc (hcond.mpr hh))]
 
 /-! ### Monotonicity: `Δ` is antitone under `⊆`
 
@@ -132,9 +132,9 @@ lemma Delta_le_of_evGapLe_imp {S X : Set ℕ} (himp : ∀ d, EvGapLe S d → EvG
     Delta X ≤ Delta S := by
   unfold Delta
   by_cases hS : ∃ d, EvGapLe S d
-  · rw [dif_pos hS, dif_pos (hS.imp himp)]
-    exact Nat.cast_le.mpr (Nat.sInf_le (himp _ (Nat.sInf_mem hS)))
-  · rw [dif_neg hS]; exact le_top
+  · rw [dite_eq_left hS, dite_eq_left (hS.imp himp)]
+    exact Nat.cast_le.mpr (Nat.sInf_le (himp _ (Nat.sInf_mem (s := {d | EvGapLe S d}) hS)))
+  · rw [dite_eq_right hS]; exact le_top
 
 /-- **`Δ` is antitone under `⊆`.** A subset has gaps at least as large: `S ⊆ X ⟹ Δ(X) ≤ Δ(S)`. -/
 theorem Delta_anti {S X : Set ℕ} (hsub : S ⊆ X) (hS : S.Infinite) : Delta X ≤ Delta S :=
@@ -146,13 +146,13 @@ lemma Delta_le_succ_of_evGapLe_imp {X Y : Set ℕ}
     (himp : ∀ d, EvGapLe X d → EvGapLe Y (d + 1)) : Delta Y ≤ Delta X + 1 := by
   unfold Delta
   by_cases hX : ∃ d, EvGapLe X d
-  · rw [dif_pos hX, dif_pos (⟨_, himp _ (Nat.sInf_mem hX)⟩ : ∃ d, EvGapLe Y d)]
+  · rw [dite_eq_left hX, dite_eq_left (⟨_, himp _ (Nat.sInf_mem (s := {d | EvGapLe X d}) hX)⟩ : ∃ d, EvGapLe Y d)]
     have hle : sInf {d | EvGapLe Y d} ≤ sInf {d | EvGapLe X d} + 1 :=
-      Nat.sInf_le (himp _ (Nat.sInf_mem hX))
+      Nat.sInf_le (himp _ (Nat.sInf_mem (s := {d | EvGapLe X d}) hX))
     calc (↑(sInf {d | EvGapLe Y d}) : ℕ∞)
         ≤ ↑(sInf {d | EvGapLe X d} + 1) := Nat.cast_le.mpr hle
       _ = ↑(sInf {d | EvGapLe X d}) + 1 := by push_cast; ring
-  · rw [dif_neg hX]; exact le_top
+  · rw [dite_eq_right hX]; exact le_top
 
 /-- If every eventual gap bound `d` of `X` yields the bound `d + c` for `Y`, then `Δ(Y) ≤ Δ(X) + c`.
 (The general `+c` companion of `Delta_le_of_evGapLe_imp`, used for the Prop 5 covering.) -/
@@ -160,12 +160,12 @@ lemma Delta_le_add_of_evGapLe_imp {X Y : Set ℕ} (c : ℕ)
     (himp : ∀ d, EvGapLe X d → EvGapLe Y (d + c)) : Delta Y ≤ Delta X + c := by
   unfold Delta
   by_cases hX : ∃ d, EvGapLe X d
-  · rw [dif_pos hX, dif_pos (⟨_, himp _ (Nat.sInf_mem hX)⟩ : ∃ d, EvGapLe Y d)]
+  · rw [dite_eq_left hX, dite_eq_left (⟨_, himp _ (Nat.sInf_mem (s := {d | EvGapLe X d}) hX)⟩ : ∃ d, EvGapLe Y d)]
     have hle : sInf {d | EvGapLe Y d} ≤ sInf {d | EvGapLe X d} + c :=
-      Nat.sInf_le (himp _ (Nat.sInf_mem hX))
+      Nat.sInf_le (himp _ (Nat.sInf_mem (s := {d | EvGapLe X d}) hX))
     calc (↑(sInf {d | EvGapLe Y d}) : ℕ∞) ≤ ↑(sInf {d | EvGapLe X d} + c) := Nat.cast_le.mpr hle
       _ = ↑(sInf {d | EvGapLe X d}) + c := by push_cast; ring
-  · rw [dif_neg hX]; exact le_top
+  · rw [dite_eq_right hX]; exact le_top
 
 /-! ### `Δ` ignores finite modifications
 

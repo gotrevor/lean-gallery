@@ -141,7 +141,7 @@ theorem ex11_closed :
     intro k hAk
     have hstep : su a b Real.pi 1 3 (2 * k + 1)
         = ⌊a * ((su a b Real.pi 1 3 (2 * k) : ℝ) + Real.pi)⌋ := by
-      rw [su_succ, if_pos ⟨k, two_mul k⟩]
+      rw [su_succ, ite_eq_left ⟨k, two_mul k⟩]
     rw [hstep, hAk, ha]; exact ex11_step_eo k
   -- A_{k+1} from B_k (index 2k+1 is odd → uses b, shift 1)
   have hAfromB : ∀ k, su a b Real.pi 1 3 (2 * k + 1) = -((3 : ℤ) ^ k + 1) →
@@ -150,7 +150,7 @@ theorem ex11_closed :
     have hodd : ¬ Even (2 * k + 1) := by simp [parity_simps]
     have hstep : su a b Real.pi 1 3 (2 * (k + 1))
         = ⌊b * ((su a b Real.pi 1 3 (2 * k + 1) : ℝ) + 1)⌋ := by
-      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, su_succ, if_neg hodd]
+      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, su_succ, ite_eq_right hodd]
     rw [hstep, hBk, hb]; exact ex11_step_oe k
   -- A by induction
   have hA : ∀ k, su a b Real.pi 1 3 (2 * k) = (3 : ℤ) ^ (k + 1) + ⌊e * (3 : ℝ) ^ k / 3⌋ := by

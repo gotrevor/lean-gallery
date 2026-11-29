@@ -31,7 +31,7 @@ input for the sharp constant.  Direct from mathlib's `eulerMascheroniSeq' n = H_
 theorem log_add_gamma_lt_harmonic (n : ℕ) (hn : 1 ≤ n) :
     Real.log n + Real.eulerMascheroniConstant < (harmonic n : ℝ) := by
   have h := Real.eulerMascheroniConstant_lt_eulerMascheroniSeq' n
-  rw [Real.eulerMascheroniSeq', if_neg (by omega : n ≠ 0)] at h
+  rw [Real.eulerMascheroniSeq', ite_eq_right (by omega : n ≠ 0)] at h
   linarith
 
 /-! ## Threshold definitions -/

@@ -257,15 +257,15 @@ lemma card_eq_pc : ∀ (m : ℕ) (S : Finset ℕ), (∑ j ∈ S, 2 ^ j = m) → 
         exact hpow.symm
       have hsplit : (if 0 ∈ S then 1 else 0) + ∑ j ∈ T, 2 ^ j = m := by
         by_cases h0 : 0 ∈ S
-        · simp only [h0, if_true]
+        · simp only [h0, ite_true]
           have := Finset.add_sum_erase S (fun j => 2 ^ j) h0
           simp only [pow_zero] at this; rw [hT, this]; exact hS
-        · simp only [h0, if_false]
+        · simp only [h0, ite_false]
           rw [hT, Finset.erase_eq_of_notMem h0]; simpa using hS
       have hcardT : T.card = (if 0 ∈ S then S.card - 1 else S.card) := by
         by_cases h0 : 0 ∈ S
-        · simp only [h0, if_true, hT, Finset.card_erase_of_mem h0]
-        · simp only [h0, if_false, hT, Finset.erase_eq_of_notMem h0]
+        · simp only [h0, ite_true, hT, Finset.card_erase_of_mem h0]
+        · simp only [h0, ite_false, hT, Finset.erase_eq_of_notMem h0]
       have hcardS' : S'.card = T.card := by
         rw [hS', Finset.card_image_of_injOn (fun a ha b hb => hinj a ha b hb)]
       -- m/2 = ∑_{S'} 2^j and m%2 = [0∈S]

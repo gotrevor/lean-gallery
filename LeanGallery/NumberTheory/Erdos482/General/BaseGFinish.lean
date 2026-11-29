@@ -41,7 +41,7 @@ theorem dGpdTorusG_orbit (g d : ℕ) (hd : 1 ≤ d) (c : ℕ → ℝ) (W : ℝ) 
     ← dStepPartial_eq_dGpd_real]
   intro i hi
   have hid : i < e + 1 := by omega
-  simp only [coordsOf, dif_pos hid, dTorusOrbitG, torusRep_coe]
+  simp only [coordsOf, dite_eq_left hid, dTorusOrbitG, torusRep_coe]
   congr 1
   ring
 
@@ -125,7 +125,7 @@ theorem exists_exceeding_torus_point_base (g d : ℕ) (hg : 2 ≤ g) (hd : 2 ≤
   have hcoord : ∀ i, i ≤ e → coordsOf (e + 1) P i = r i := by
     intro i hi
     have hlt : i < e + 1 := by omega
-    simp only [coordsOf, dif_pos hlt, hPdef, torusRep_coe]
+    simp only [coordsOf, dite_eq_left hlt, hPdef, torusRep_coe]
     exact Int.fract_eq_self.mpr (hr_ico i)
   refine ⟨P, ?_, ?_, ?_⟩
   · intro i

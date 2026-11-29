@@ -246,9 +246,7 @@ theorem insertTerm_comm (e f : ONote) [e.NF] [f.NF] :
     have ih := insertTerm_comm e f b
     rcases trich e a with h1 | h1 | h1 <;> rcases trich f a with h2 | h2 | h2 <;>
       rcases trich e f with h3 | h3 | h3
-    all_goals first
-      | (exfalso; subst_vars; simp only [lt_def] at *; order)
-      | skip
+    all_goals try (exfalso; subst_vars; simp only [lt_def] at *; order)
     all_goals subst_vars
     all_goals simp only [insertTerm, cmp_eq_lt, cmp_eq_gt, cmp_self, *]
 

@@ -47,7 +47,7 @@ theorem dGpdTorus_orbit (d : ℕ) (hd : 1 ≤ d) (c : ℕ → ℝ) (W : ℝ) (n 
     ← dStepPartial_eq_dGpd]
   intro i hi
   have hid : i < e + 1 := by omega
-  simp only [coordsOf, dif_pos hid, dTorusOrbit, torusRep_coe]
+  simp only [coordsOf, dite_eq_left hid, dTorusOrbit, torusRep_coe]
   congr 1
   ring
 
@@ -61,10 +61,10 @@ theorem continuousAt_dGpdTorus (d : ℕ) (α : ℝ) (c : ℕ → ℝ) (P : Fin d
   have hcoord : ContinuousAt (fun a : Fin d → AddCircle (1 : ℝ) => coordsOf d a) P := by
     refine continuousAt_pi.2 (fun i => ?_)
     by_cases h : i < d
-    · simp only [coordsOf, dif_pos h]
+    · simp only [coordsOf, dite_eq_left h]
       exact ContinuousAt.comp (g := torusRep) (f := fun a : Fin d → AddCircle (1 : ℝ) => a ⟨i, h⟩)
         (continuousAt_torusRep (hne ⟨i, h⟩)) (continuous_apply (⟨i, h⟩ : Fin d)).continuousAt
-    · simp only [coordsOf, dif_neg h]
+    · simp only [coordsOf, dite_eq_right h]
       exact continuousAt_const
   exact ContinuousAt.comp (g := fun r : ℕ → ℝ => dGpd α c r (d - 1))
     (f := fun a : Fin d → AddCircle (1 : ℝ) => coordsOf d a)
@@ -185,7 +185,7 @@ theorem exists_exceeding_torus_point (d : ℕ) (hd : 3 ≤ d) (c : ℕ → ℝ) 
   have hcoord : ∀ i, i ≤ e → coordsOf (e + 1) P i = r i := by
     intro i hi
     have hlt : i < e + 1 := by omega
-    simp only [coordsOf, dif_pos hlt, hPdef, torusRep_coe]
+    simp only [coordsOf, dite_eq_left hlt, hPdef, torusRep_coe]
     exact Int.fract_eq_self.mpr (hr_ico i)
   refine ⟨P, ?_, ?_, ?_⟩
   · -- all coordinates nonzero

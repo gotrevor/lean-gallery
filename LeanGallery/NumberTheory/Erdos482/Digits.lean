@@ -5,15 +5,16 @@ Authors: Trevor Morris
 -/
 import LeanGallery.NumberTheory.Erdos482.Basic
 
-namespace LeanGallery.NumberTheory.Erdos482
-open Real
-
 /-! ## Bridge to mathlib's canonical `Real.digits`
 
 `Real.digits y b i = Fin.ofNat _ ⌊y · b^(i+1)⌋₊` (the base-`b` digits of `y ∈ [0,1)`).
 For `x` with `1 ≤ x < 2` (so `Int.fract x = x − 1`), the `i`-th base-2 digit of `Int.fract x`
 equals Stoll's floor-difference digit `⌊x·2^(i+1)⌋ − 2·⌊x·2^i⌋`.  This certifies that our
 `binDigit` is the standard binary-digit notion. -/
+
+namespace LeanGallery.NumberTheory.Erdos482
+open Real
+
 
 /-- **General digit-floor identity.**  For any `y ≥ 0`, the `i`-th base-2 digit of `y` (in mathlib's
 `Real.digits`) is the floor-difference `⌊y·2^(i+1)⌋ − 2·⌊y·2^i⌋` (the `y < 1` domain restriction is

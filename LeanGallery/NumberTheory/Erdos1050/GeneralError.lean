@@ -123,7 +123,7 @@ lemma ItermG_abs_le_abs (hq : 2 ≤ |q|) (hC : 2 < |C|) {n m : ℕ} (hn : 1 ≤ 
     rw [Finset.abs_prod]
     calc ∏ k ∈ Finset.Icc 1 (n - 1), |(1 - q ^ ((k : ℤ) - m)) * (1 - C * q ^ ((k : ℤ) + m))⁻¹|
         ≤ ∏ _k ∈ Finset.Icc 1 (n - 1), (2 * |q|⁻¹) :=
-          Finset.prod_le_prod (fun k _ => abs_nonneg _) (fun k hk => by
+          Finset.prod_le_prod₀ (fun k _ => abs_nonneg _) (fun k hk => by
             rw [Finset.mem_Icc] at hk
             exact factor_bound_abs hq hC hk.1 (by omega))
       _ = (2 * |q|⁻¹) ^ (n - 1) := by rw [Finset.prod_const, Nat.card_Icc, Nat.add_sub_cancel]
@@ -197,7 +197,7 @@ lemma ItermG_abs_le_geom_abs (hq : 2 ≤ |q|) (hC : 2 < |C|) {n m : ℕ} (hn : 1
           (1 - q ^ ((k : ℤ) - m)) * (1 - C * q ^ ((k : ℤ) + m))⁻¹|
         ≤ ∏ k ∈ Finset.Icc 1 (n - 1), (2 * (|q| ^ (k + m))⁻¹) := by
       rw [Finset.abs_prod]
-      apply Finset.prod_le_prod (fun k _ => abs_nonneg _)
+      apply Finset.prod_le_prod₀ (fun k _ => abs_nonneg _)
       intro k hk; rw [Finset.mem_Icc] at hk
       exact factor_abs_le_sharp_abs hq hC hk.1 (by omega)
     exact mul_le_mul hlead hprod (abs_nonneg _) (le_of_lt (inv_pos.mpr (pow_pos hqabs _)))
@@ -332,7 +332,8 @@ lemma ItermG_sign (hq : 2 ≤ q) (hC : 2 < C) {n m : ℕ} (hn : 1 ≤ n) (hnm : 
   have hP := prod_factor_signG hq hC hn hnm
   have hnegL : (0 : ℝ) < -(1 - C * q ^ ((m : ℤ) + n))⁻¹ := by linarith
   have := mul_pos hnegL hP
-  convert this using 1 <;> first | rfl | ring
+  convert this using 1
+  ring
 
 /-! ### Summable geometric majorant `|ItermG q C n (n+j)| ≤ (q⁻¹)^j`. -/
 
@@ -367,7 +368,7 @@ lemma ItermG_abs_le (hq : 2 ≤ q) (hC : 2 < |C|) {n m : ℕ} (hn : 1 ≤ n) (hn
     rw [Finset.abs_prod]
     calc ∏ k ∈ Finset.Icc 1 (n - 1), |(1 - q ^ ((k : ℤ) - m)) * (1 - C * q ^ ((k : ℤ) + m))⁻¹|
         ≤ ∏ _k ∈ Finset.Icc 1 (n - 1), q⁻¹ :=
-          Finset.prod_le_prod (fun k _ => abs_nonneg _) (fun k hk => by
+          Finset.prod_le_prod₀ (fun k _ => abs_nonneg _) (fun k hk => by
             rw [Finset.mem_Icc] at hk
             exact factor_boundG hq hC hk.1 (by omega))
       _ = (q⁻¹) ^ (Finset.Icc 1 (n - 1)).card := by rw [Finset.prod_const]
@@ -879,7 +880,7 @@ lemma ItermG_abs_le_sharp (hq : 2 ≤ q) (hC : 2 < |C|) {n m : ℕ} (hn : 1 ≤ 
         (1 - q ^ ((k : ℤ) - m)) * (1 - C * q ^ ((k : ℤ) + m))⁻¹|
       ≤ ∏ k ∈ Finset.Icc 1 (n - 1), (q ^ (k + m))⁻¹ := by
     rw [Finset.abs_prod]
-    apply Finset.prod_le_prod (fun k _ => abs_nonneg _)
+    apply Finset.prod_le_prod₀ (fun k _ => abs_nonneg _)
     intro k hk; rw [Finset.mem_Icc] at hk
     exact factor_abs_leG hq hC hk.1 (by omega)
   exact mul_le_mul hlead hprod (abs_nonneg _) (le_of_lt (inv_pos.mpr (pow_pos hqpos _)))
@@ -975,7 +976,7 @@ lemma WtermG_abs_le (hq : 2 ≤ q) (hC : 2 < |C|) {n : ℕ} (hn : 1 ≤ n) :
     rw [Finset.abs_prod]
     calc ∏ k ∈ Finset.Icc 1 n, |1 - C * q ^ k|
         ≤ ∏ k ∈ Finset.Icc 1 n, (2 * |C|) * q ^ k := by
-          apply Finset.prod_le_prod (fun k _ => abs_nonneg _)
+          apply Finset.prod_le_prod₀ (fun k _ => abs_nonneg _)
           intro k hk; rw [Finset.mem_Icc] at hk
           have hqkpos : (0:ℝ) < q ^ k := pow_pos hqpos k
           have hqk1 : (1:ℝ) ≤ q ^ k := one_le_pow₀ (le_of_lt hq1)
@@ -993,7 +994,7 @@ lemma WtermG_abs_le (hq : 2 ≤ q) (hC : 2 < |C|) {n : ℕ} (hn : 1 ≤ n) :
     rw [Finset.abs_prod]
     calc ∏ k ∈ Finset.Icc ((n + 1) / 2) n, |1 - q ^ k|
         ≤ ∏ k ∈ Finset.Icc ((n + 1) / 2) n, q ^ k := by
-          apply Finset.prod_le_prod (fun k _ => abs_nonneg _)
+          apply Finset.prod_le_prod₀ (fun k _ => abs_nonneg _)
           intro k hk; rw [Finset.mem_Icc] at hk
           have hqk1 : (1:ℝ) ≤ q ^ k := one_le_pow₀ (le_of_lt hq1)
           rw [abs_of_nonpos (by linarith : (1 - q ^ k) ≤ 0)]
@@ -1088,7 +1089,7 @@ lemma WtermG_abs_le_abs (hq : 2 ≤ |q|) (hC : 2 < |C|) {n : ℕ} (hn : 1 ≤ n)
     rw [Finset.abs_prod]
     calc ∏ k ∈ Finset.Icc 1 n, |1 - C * q ^ k|
         ≤ ∏ k ∈ Finset.Icc 1 n, (2 * |C|) * |q| ^ k := by
-          apply Finset.prod_le_prod (fun k _ => abs_nonneg _)
+          apply Finset.prod_le_prod₀ (fun k _ => abs_nonneg _)
           intro k hk; rw [Finset.mem_Icc] at hk
           have hqk1 : (1 : ℝ) ≤ |q| ^ k := one_le_pow₀ (le_of_lt hqabs1)
           have htri : |1 - C * q ^ k| ≤ 1 + |C| * |q| ^ k := by
@@ -1106,7 +1107,7 @@ lemma WtermG_abs_le_abs (hq : 2 ≤ |q|) (hC : 2 < |C|) {n : ℕ} (hn : 1 ≤ n)
     rw [Finset.abs_prod]
     calc ∏ k ∈ Finset.Icc ((n + 1) / 2) n, |1 - q ^ k|
         ≤ ∏ k ∈ Finset.Icc ((n + 1) / 2) n, (2 * |q| ^ k) := by
-          apply Finset.prod_le_prod (fun k _ => abs_nonneg _)
+          apply Finset.prod_le_prod₀ (fun k _ => abs_nonneg _)
           intro k hk
           have hqk1 : (1 : ℝ) ≤ |q| ^ k := one_le_pow₀ (le_of_lt hqabs1)
           calc |1 - q ^ k| = |(1 : ℝ) + -(q ^ k)| := by rw [sub_eq_add_neg]

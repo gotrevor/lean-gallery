@@ -47,7 +47,8 @@ theorem two_pow_sub_one_eq_divisor_count_series :
           field_simp [hden, hden', pow_succ]
           rw [sub_mul, one_mul, ← mul_pow]
           norm_num
-    _ = ∑' n : ℕ, (ArithmeticFunction.sigma 0 (n + 1) : ℝ) * ((1 : ℝ) / 2) ^ (n + 1) := h
+    _ = ∑' n : ℕ, (ArithmeticFunction.sigma 0 (n + 1) : ℝ) * ((1 : ℝ) / 2) ^ (n + 1) := by
+          simpa only [Nat.cast_add, Nat.cast_one] using h
     _ = ∑' n : ℕ, ((n + 1).divisors.card : ℝ) / (2 : ℝ) ^ (n + 1) := by
           apply tsum_congr
           intro n

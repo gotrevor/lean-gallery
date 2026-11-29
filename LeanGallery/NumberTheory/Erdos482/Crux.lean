@@ -5,6 +5,10 @@ Authors: Trevor Morris
 -/
 import Mathlib
 
+/-! # The crux inequality for Erdős #482
+
+The universal inequality `0 ≤ {x} − √2·{x/2} + √2/2 < 1` (Stoll eq (7), generalized). -/
+
 namespace LeanGallery.NumberTheory.Erdos482
 open Real
 

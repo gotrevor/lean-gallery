@@ -192,12 +192,14 @@ theorem continuousAt_orbitF (α : ℝ) (c r₀ : ℕ → ℝ) :
   | _ k IH =>
     intro h
     have harg : ContinuousAt (fun r : ℕ → ℝ => orbitArg α c r k) r₀ := by
+      have hsum : ContinuousAt (fun r : ℕ → ℝ =>
+          ∑ j ∈ Finset.range k, α ^ (k - j) * (α * c j - orbitF α c r j)) r₀ := by
+        refine continuousAt_finset_sum _ _ (fun j hj => ?_)
+        rw [Finset.mem_range] at hj
+        exact (((continuousAt_const).sub (IH j hj (fun m hm => h m (hm.trans hj.le)))).const_mul _)
       unfold orbitArg
-      refine ((((continuous_apply (k + 1)).continuousAt).sub
-        (((continuous_apply 0).continuousAt).const_mul _)).add ?_).add continuousAt_const
-      refine continuousAt_finset_sum _ _ (fun j hj => ?_)
-      rw [Finset.mem_range] at hj
-      exact (((continuousAt_const).sub (IH j hj (fun m hm => h m (hm.trans hj.le)))).const_mul _)
+      exact ((((continuous_apply (k + 1)).continuousAt).sub
+        (((continuous_apply 0).continuousAt).const_mul _)).add hsum).add continuousAt_const
     have hfun : (fun r : ℕ → ℝ => orbitF α c r k) = (fun r => Int.fract (orbitArg α c r k)) := by
       funext r; rw [orbitF_eq_fract_arg]
     rw [hfun]

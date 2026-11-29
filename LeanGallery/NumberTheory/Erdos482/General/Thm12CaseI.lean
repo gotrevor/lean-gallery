@@ -158,7 +158,7 @@ theorem thm12_caseI_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2) (j : ℕ) (hj
       gv a b ε (2 * k + 1) = cI t j k := by
     intro k hAk
     have hstep : gv a b ε (2 * k + 1) = ⌊a * ((gv a b ε (2 * k) : ℝ) + 1 / 2)⌋ := by
-      rw [gv_succ, if_pos ⟨k, two_mul k⟩]
+      rw [gv_succ, ite_eq_left ⟨k, two_mul k⟩]
     rw [hstep, hAk]
     exact thm12_caseI_eo t ht1 ht2 j hj a ha k
   have hAfromB : ∀ k, gv a b ε (2 * k + 1) = cI t j k →
@@ -167,7 +167,7 @@ theorem thm12_caseI_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2) (j : ℕ) (hj
     have hodd : ¬ Even (2 * k + 1) := by
       simp only [Nat.even_add_one, not_not]; exact ⟨k, two_mul k⟩
     have hstep : gv a b ε (2 * (k + 1)) = ⌊b * ((gv a b ε (2 * k + 1) : ℝ) + ε)⌋ := by
-      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, gv_succ, if_neg hodd]
+      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, gv_succ, ite_eq_right hodd]
     rw [hstep, hBk]
     exact thm12_caseI_oe t ht1 ht2 j hj ε a b hε0 hε1 ha hb k
   have hA : ∀ k, gv a b ε (2 * k) = (2 : ℤ) ^ k + ⌊t * (2 : ℝ) ^ k / 2⌋ := by

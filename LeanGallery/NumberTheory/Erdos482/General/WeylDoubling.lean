@@ -41,7 +41,7 @@ theorem char_int (M : ℤ) :
     (∫ s in (0:ℝ)..1, Complex.exp (2 * ↑Real.pi * Complex.I * (M:ℂ) * s)) = if M = 0 then 1 else 0 := by
   by_cases hM : M = 0
   · subst hM; simp
-  · rw [if_neg hM]
+  · rw [ite_eq_right hM]
     have hc : (2 * ↑Real.pi * Complex.I * (M:ℂ)) ≠ 0 := by simp [Real.pi_ne_zero, hM]
     have e1 : Complex.exp (2 * ↑Real.pi * Complex.I * (M:ℂ)) = 1 := by
       rw [show (2 * ↑Real.pi * Complex.I * (M:ℂ)) = (M:ℂ) * (2 * ↑Real.pi * Complex.I) from by ring]
@@ -94,7 +94,7 @@ theorem doubling_weyl_L2_mean (k : ℤ) (hk : k ≠ 0) (N : ℕ) :
         Finset.sum_congr rfl (fun n _ => Finset.sum_congr rfl (fun m _ => if_congr (cond n m) rfl rfl))
     _ = ∑ n ∈ Finset.range N, (1:ℂ) :=
         Finset.sum_congr rfl (fun n hn => by
-          rw [Finset.sum_ite_eq' (Finset.range N) n (fun _ => (1:ℂ)), if_pos hn])
+          rw [Finset.sum_ite_eq' (Finset.range N) n (fun _ => (1:ℂ)), ite_eq_left hn])
     _ = (N:ℂ) := by simp [Finset.sum_const, Finset.card_range]
 
 /-- One product term of `|∑ e(k2ⁿs)|²`: `e(k2ⁿs)·conj(e(k2ᵐs)) = e(k(2ⁿ−2ᵐ)s)`. -/

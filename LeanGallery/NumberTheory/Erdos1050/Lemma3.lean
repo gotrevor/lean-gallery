@@ -562,7 +562,7 @@ lemma factor_clear {j l : ℕ} (hlj : l ≠ j) :
   rw [zfac]
   rcases lt_or_gt_of_ne hlj with hlt | hgt
   · -- l < j : value 2^{j−l}
-    rw [if_pos hlt]
+    rw [ite_eq_left hlt]
     have hmm : max j l - min j l = j - l := by omega
     have ha1 : (2 : ℝ) ^ (j - l) - 1 ≠ 0 := by
       have : (2 : ℝ) ^ 1 ≤ 2 ^ (j - l) := pow_le_pow_right₀ (by norm_num) (by omega)
@@ -574,7 +574,7 @@ lemma factor_clear {j l : ℕ} (hlj : l ≠ j) :
     push_cast
     field_simp
   · -- l > j : value −1
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     have hmm : max j l - min j l = l - j := by omega
     have ha1 : (2 : ℝ) ^ (l - j) - 1 ≠ 0 := by
       have : (2 : ℝ) ^ 1 ≤ 2 ^ (l - j) := pow_le_pow_right₀ (by norm_num) (by omega)
@@ -691,7 +691,7 @@ theorem Nh_integral : ∀ n, 1 ≤ n → ∃ Nz : ℕ → ℤ, ∀ h, 1 ≤ h �
   choose Nz hNz using fun h (hh1 : 1 ≤ h) (hhn : h ≤ n) => Nh_int n h hn hh1 hhn
   refine ⟨fun h => if H : 1 ≤ h ∧ h ≤ n then Nz h H.1 H.2 else 0, fun h hh1 hhn => ?_⟩
   show ((dite (1 ≤ h ∧ h ≤ n) (fun H => Nz h H.1 H.2) (fun _ => 0) : ℤ) : ℝ) = _
-  rw [dif_pos (⟨hh1, hhn⟩ : 1 ≤ h ∧ h ≤ n)]
+  rw [dite_eq_left (⟨hh1, hhn⟩ : 1 ≤ h ∧ h ≤ n)]
   exact hNz h hh1 hhn
 
 /-- **Borwein Lemma 3 (numerator integrality), now a THEOREM** modulo `Nh_integral`: there is an
@@ -703,7 +703,7 @@ theorem numerator_integrality : ∃ a : ℕ → ℤ, ∀ n, 1 ≤ n →
     obtain ⟨Nz, hNz⟩ := Nh_integral n hn
     exact Acorr_int n hn Nz hNz
   choose a ha using key
-  exact ⟨fun n => if h : 1 ≤ n then a n h else 0, fun n hn => by simp only [dif_pos hn]; exact ha n hn⟩
+  exact ⟨fun n => if h : 1 ≤ n then a n h else 0, fun n hn => by simp only [dite_eq_left hn]; exact ha n hn⟩
 
 /-- **O1 — Borwein Lemmas 1+2+3, all discharged modulo `Nh_integral`.** -/
 theorem borwein_integrality : ∃ a b : ℕ → ℤ, ∀ n, 1 ≤ n →

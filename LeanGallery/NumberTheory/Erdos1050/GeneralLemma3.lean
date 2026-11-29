@@ -404,7 +404,7 @@ theorem NhG_integral {q : ℤ} (hq : 2 ≤ |q|) (n : ℕ) (hn : 1 ≤ n) :
   choose Nz hNz using fun h (hh1 : 1 ≤ h) (hhn : h ≤ n) => NhG_int_abs hq n h hn hh1 hhn
   refine ⟨fun h => if H : 1 ≤ h ∧ h ≤ n then Nz h H.1 H.2 else 0, fun h hh1 hhn => ?_⟩
   show ((dite (1 ≤ h ∧ h ≤ n) (fun H => Nz h H.1 H.2) (fun _ => 0) : ℤ) : ℝ) = _
-  rw [dif_pos (⟨hh1, hhn⟩ : 1 ≤ h ∧ h ≤ n)]
+  rw [dite_eq_left (⟨hh1, hhn⟩ : 1 ≤ h ∧ h ≤ n)]
   have hspec := hNz h hh1 hhn
   rw [hspec, NhG]
 
@@ -457,7 +457,7 @@ theorem borwein_integralityG {q α β : ℤ} (hq : 2 ≤ |q|) (hα : α ≠ 0) (
     rwa [Nat.sub_add_cancel hh1] at hh
   choose a ha using key
   refine ⟨fun n => if h : 1 ≤ n then a n h else 0, fun n => -BdenG q α β n, fun n hn => ?_⟩
-  simp only [dif_pos hn]
+  simp only [dite_eq_left hn]
   have hE := EtermG_eq_pValG hq1abs hC0 hCn hn
   have hB := BdenG_cast q α β hβ hn
   have hA := ha n hn

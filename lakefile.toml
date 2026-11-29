@@ -1,5 +1,6 @@
 name = "LeanGallery"
 defaultTargets = ["LeanGallery"]
+allowNonModules = true
 
 # Enforce Mathlib's per-file copyright/header style locally and in CI, so finished results
 # are drop-in ready for upstreaming into Mathlib. `linter.style.header` is a real in-build
@@ -19,7 +20,7 @@ weak.warningAsError = true
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.33.1"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LeanGallery"

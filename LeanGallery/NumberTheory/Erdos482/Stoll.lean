@@ -51,7 +51,7 @@ private lemma vv_step_even (ε : ℝ) (hε : 0 ≤ ε) (n : ℕ) (hn : Even n) :
     (vv ε (n + 1) : ℤ) = ⌊Real.sqrt 2 * ((vv ε n : ℝ) + ε)⌋ := by
   have h : vv ε (n + 1) = ⌊Real.sqrt 2 * ((vv ε n : ℝ) + ε)⌋₊ := by
     show ⌊Real.sqrt 2 * ((vv ε n : ℝ) + (if Even n then ε else 1 / 2))⌋₊ = _
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
   rw [h, Int.natCast_floor_eq_floor
     (mul_nonneg (Real.sqrt_nonneg 2) (add_nonneg (Nat.cast_nonneg _) hε))]
 
@@ -60,7 +60,7 @@ private lemma vv_step_odd (ε : ℝ) (n : ℕ) (hn : ¬ Even n) :
     (vv ε (n + 1) : ℤ) = ⌊Real.sqrt 2 * ((vv ε n : ℝ) + 1 / 2)⌋ := by
   have h : vv ε (n + 1) = ⌊Real.sqrt 2 * ((vv ε n : ℝ) + 1 / 2)⌋₊ := by
     show ⌊Real.sqrt 2 * ((vv ε n : ℝ) + (if Even n then ε else 1 / 2))⌋₊ = _
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
   rw [h, Int.natCast_floor_eq_floor
     (mul_nonneg (Real.sqrt_nonneg 2) (by positivity))]
 
@@ -1493,11 +1493,11 @@ theorem vv_eq_u_of_evenstep {ε : ℝ}
     show ⌊Real.sqrt 2 * ((vv ε n : ℝ) + (if Even n then ε else 1 / 2))⌋₊ = u (n + 1)
     rw [ih]
     by_cases hn : Even n
-    · rw [if_pos hn]
+    · rw [ite_eq_left hn]
       obtain ⟨j, rfl⟩ := hn
       rw [show j + j = 2 * j from by ring]
       exact Heven j
-    · rw [if_neg hn]; rfl
+    · rw [ite_eq_right hn]; rfl
 
 /-- **Pair 5 modulo the Diophantine core.**  Given the even-step agreement `Heven` (which holds for
 every `ε` in pair 5's interval `[ξ₁,ξ₂)` — the open Diophantine lemma), `vv ε` reproduces the binary
