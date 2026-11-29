@@ -61,7 +61,7 @@ theorem baseG_weyl_L2_mean {g : ℕ} (hg : 2 ≤ g) (k : ℤ) (hk : k ≠ 0) (N 
         Finset.sum_congr rfl (fun n _ => Finset.sum_congr rfl (fun m _ => if_congr (cond n m) rfl rfl))
     _ = ∑ n ∈ Finset.range N, (1:ℂ) :=
         Finset.sum_congr rfl (fun n hn => by
-          rw [Finset.sum_ite_eq' (Finset.range N) n (fun _ => (1:ℂ)), if_pos hn])
+          rw [Finset.sum_ite_eq' (Finset.range N) n (fun _ => (1:ℂ)), ite_eq_left hn])
     _ = (N:ℂ) := by simp [Finset.sum_const, Finset.card_range]
 
 /-- One product term of `|∑ e(k·gⁿ·s)|²`: `e(k·gⁿ·s)·conj(e(k·gᵐ·s)) = e(k(gⁿ−gᵐ)s)`. -/

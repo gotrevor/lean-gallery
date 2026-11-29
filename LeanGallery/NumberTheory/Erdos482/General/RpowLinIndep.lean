@@ -75,12 +75,12 @@ theorem rpow_lin_indep_int (d : ℕ) (hd : 1 ≤ d) (a : Fin d → ℤ)
       have hcn : ((X : ℤ[X]) ^ d - C 2).coeff n
           = (if n = d then (1 : ℤ) else 0) - (if n = 0 then 2 else 0) := by
         simp only [coeff_sub, coeff_X_pow, coeff_C]
-      rw [Ideal.mem_span_singleton, hcn, if_neg (Nat.ne_of_lt hn)]
+      rw [Ideal.mem_span_singleton, hcn, ite_eq_right (Nat.ne_of_lt hn)]
       split_ifs <;> omega
     · -- constant coefficient `−2 ∉ (2)²`.
       have h0d : (0 : ℕ) ≠ d := by omega
       have hc0 : ((X : ℤ[X]) ^ d - C 2).coeff 0 = -2 := by
-        simp [coeff_sub, coeff_X_pow, h0d]
+        simp [coeff_X_pow, h0d]
       rw [hc0, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
       decide
   -- irreducible over ℤ.
@@ -122,9 +122,9 @@ theorem rpow_lin_indep_int (d : ℕ) (hd : 1 ≤ d) (a : Fin d → ℤ)
   intro j
   have hcoeff : p.coeff (j : ℕ) = (a j : ℚ) := by
     rw [hpdef, finsetSum_coeff, Finset.sum_eq_single j]
-    · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+    · rw [coeff_C_mul, coeff_X_pow, ite_eq_left rfl, mul_one]
     · intro i _ hij
-      rw [coeff_C_mul, coeff_X_pow, if_neg (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
+      rw [coeff_C_mul, coeff_X_pow, ite_eq_right (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
     · intro h'; exact absurd (Finset.mem_univ j) h'
   have : (a j : ℚ) = 0 := by rw [← hcoeff, hp0, coeff_zero]
   exact_mod_cast this
@@ -172,13 +172,13 @@ theorem rpow_lin_indep_int_base (g d : ℕ) (hd : 1 ≤ d) (p : ℕ) (hp : p.Pri
       have hcn : ((X : ℤ[X]) ^ d - C (g : ℤ)).coeff n
           = (if n = d then (1 : ℤ) else 0) - (if n = 0 then (g : ℤ) else 0) := by
         simp only [coeff_sub, coeff_X_pow, coeff_C]
-      rw [Ideal.mem_span_singleton, hcn, if_neg (Nat.ne_of_lt hn)]
+      rw [Ideal.mem_span_singleton, hcn, ite_eq_right (Nat.ne_of_lt hn)]
       split_ifs with hn0
       · simpa using (Int.natCast_dvd_natCast.mpr hpg)
       · simp
     · have h0d : (0 : ℕ) ≠ d := by omega
       have hc0 : ((X : ℤ[X]) ^ d - C (g : ℤ)).coeff 0 = -(g : ℤ) := by
-        simp [coeff_sub, coeff_X_pow, h0d]
+        simp [coeff_X_pow, h0d]
       rw [hc0, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
       rw [dvd_neg, ← Int.natCast_pow, Int.natCast_dvd_natCast]
       exact hpg2
@@ -214,9 +214,9 @@ theorem rpow_lin_indep_int_base (g d : ℕ) (hd : 1 ≤ d) (p : ℕ) (hp : p.Pri
   intro j
   have hcoeff : q.coeff (j : ℕ) = (a j : ℚ) := by
     rw [hqdef, finsetSum_coeff, Finset.sum_eq_single j]
-    · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+    · rw [coeff_C_mul, coeff_X_pow, ite_eq_left rfl, mul_one]
     · intro i _ hij
-      rw [coeff_C_mul, coeff_X_pow, if_neg (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
+      rw [coeff_C_mul, coeff_X_pow, ite_eq_right (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
     · intro h'; exact absurd (Finset.mem_univ j) h'
   have : (a j : ℚ) = 0 := by rw [← hcoeff, hq0, coeff_zero]
   exact_mod_cast this
@@ -273,7 +273,7 @@ theorem rpow_lin_indep_int_prime (g d : ℕ) (hd : d.Prime) (hg : ∀ k : ℕ, k
       ← Real.rpow_mul (by positivity), one_div, inv_mul_cancel₀ hd0, Real.rpow_one]
   -- `Xᵈ − g` irreducible over ℚ (Kummer, prime exponent).
   have hirrQ : Irreducible ((X : ℚ[X]) ^ d - C (g : ℚ)) :=
-    X_pow_sub_C_irreducible_of_prime hd (no_rat_dth_root g d hd1 hg)
+    irreducible_X_pow_sub_C_of_prime hd (no_rat_dth_root g d hd1 hg)
   have haeval : (Polynomial.aeval α) ((X : ℚ[X]) ^ d - C (g : ℚ)) = 0 := by
     rw [map_sub, map_pow, aeval_X, aeval_C]; simp [hαd]
   have hmonicQ : ((X : ℚ[X]) ^ d - C (g : ℚ)).Monic := monic_X_pow_sub_C (g : ℚ) (by omega)
@@ -297,9 +297,9 @@ theorem rpow_lin_indep_int_prime (g d : ℕ) (hd : d.Prime) (hg : ∀ k : ℕ, k
   intro j
   have hcoeff : q.coeff (j : ℕ) = (a j : ℚ) := by
     rw [hqdef, finsetSum_coeff, Finset.sum_eq_single j]
-    · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+    · rw [coeff_C_mul, coeff_X_pow, ite_eq_left rfl, mul_one]
     · intro i _ hij
-      rw [coeff_C_mul, coeff_X_pow, if_neg (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
+      rw [coeff_C_mul, coeff_X_pow, ite_eq_right (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
     · intro h'; exact absurd (Finset.mem_univ j) h'
   have : (a j : ℚ) = 0 := by rw [← hcoeff, hq0, coeff_zero]
   exact_mod_cast this
@@ -320,7 +320,7 @@ theorem rpow_lin_indep_int_odd (g d : ℕ) (hodd : Odd d) (hd1 : 1 ≤ d)
     rw [hα, ← Real.rpow_natCast ((g : ℝ) ^ ((1 : ℝ) / d)) d,
       ← Real.rpow_mul (by positivity), one_div, inv_mul_cancel₀ hd0, Real.rpow_one]
   have hirrQ : Irreducible ((X : ℚ[X]) ^ d - C (g : ℚ)) :=
-    (X_pow_sub_C_irreducible_iff_forall_prime_of_odd hodd).mpr
+    (irreducible_X_pow_sub_C_iff_forall_prime_of_odd hodd).mpr
       (fun p hp hpd b => no_rat_dth_root g p hp.one_lt.le (hperf p hp hpd) b)
   have haeval : (Polynomial.aeval α) ((X : ℚ[X]) ^ d - C (g : ℚ)) = 0 := by
     rw [map_sub, map_pow, aeval_X, aeval_C]; simp [hαd]
@@ -345,9 +345,9 @@ theorem rpow_lin_indep_int_odd (g d : ℕ) (hodd : Odd d) (hd1 : 1 ≤ d)
   intro j
   have hcoeff : q.coeff (j : ℕ) = (a j : ℚ) := by
     rw [hqdef, finsetSum_coeff, Finset.sum_eq_single j]
-    · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+    · rw [coeff_C_mul, coeff_X_pow, ite_eq_left rfl, mul_one]
     · intro i _ hij
-      rw [coeff_C_mul, coeff_X_pow, if_neg (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
+      rw [coeff_C_mul, coeff_X_pow, ite_eq_right (fun hc => hij (Fin.val_injective hc.symm)), mul_zero]
     · intro h'; exact absurd (Finset.mem_univ j) h'
   have : (a j : ℚ) = 0 := by rw [← hcoeff, hq0, coeff_zero]
   exact_mod_cast this

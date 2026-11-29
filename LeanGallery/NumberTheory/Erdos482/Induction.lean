@@ -6,9 +6,6 @@ Authors: Trevor Morris
 import LeanGallery.NumberTheory.Erdos482.Basic
 import LeanGallery.NumberTheory.Erdos482.Crux
 
-namespace LeanGallery.NumberTheory.Erdos482
-open Real
-
 /-! ## The two Graham–Pollak floor identities, corrected to faithful index form
 
 Stoll §4 specialized to GP (verified numerically against the sequence):
@@ -17,6 +14,10 @@ Stoll §4 specialized to GP (verified numerically against the sequence):
 
 The even→odd step is exactly `crux`; the odd→even step is the eq-(8) interval check below.
 -/
+
+namespace LeanGallery.NumberTheory.Erdos482
+open Real
+
 
 /-- Stoll eq (8) interval check (GP, ε = 1/2): for `w ∈ [0,1)`,
 `0 ≤ w·(1−√2) + √2/2 < 1`.  Used by the odd→even induction step. -/

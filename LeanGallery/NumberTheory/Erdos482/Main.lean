@@ -7,6 +7,10 @@ import LeanGallery.NumberTheory.Erdos482.Basic
 import LeanGallery.NumberTheory.Erdos482.Induction
 import LeanGallery.NumberTheory.Erdos482.Digits
 
+/-! # Erdős #482: the Graham–Pollak headline
+
+The headline theorem: `u(2n+1) − 2·u(2n−1)` is the `n`-th binary digit of `√2`. -/
+
 namespace LeanGallery.NumberTheory.Erdos482
 open Real
 

@@ -373,12 +373,12 @@ theorem st06_thm34_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2)
         rw [hsR]; exact Int.lt_floor_add_one _
       have hsu1 : su a b (1 / 2) (1 / 2) m (2 * j + 1)
           = (2 * k + 1) * (m * 2 ^ j + ⌊t * (2 : ℝ) ^ j / 2⌋) + k + l * 2 ^ j := by
-        rw [su_succ, if_pos ⟨j, two_mul j⟩, ih]
+        rw [su_succ, ite_eq_left ⟨j, two_mul j⟩, ih]
         exact st06_thm34_acrux t ht1 ht2 (2 ^ j) (hone j) m l k hm hl1 hlm hk
           ⌊t * (2 : ℝ) ^ j / 2⌋ hB hB' a ha
       have hsu2 : su a b (1 / 2) (1 / 2) m (2 * (j + 1)) = 2 * m * 2 ^ j + ⌊t * (2 : ℝ) ^ j⌋ := by
         rw [show 2 * (j + 1) = (2 * j + 1) + 1 from by ring, su_succ,
-          if_neg (by simp [parity_simps]), hsu1]
+          ite_eq_right (by simp [parity_simps]), hsu1]
         have := st06_thm34_bcrux t ht1 ht2 (2 ^ j) (hone j) m l k hm hl1 hlm hk
           ⌊t * (2 : ℝ) ^ j / 2⌋ ⌊t * (2 : ℝ) ^ j⌋ hB hB' hC hC' a b ha hb
         rw [show b * ((((2 * k + 1) * (m * 2 ^ j + ⌊t * (2 : ℝ) ^ j / 2⌋) + k + l * 2 ^ j : ℤ) : ℝ) + 1 / 2)
@@ -393,7 +393,7 @@ theorem st06_thm34_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2)
     rw [hsR]; exact Int.floor_le _
   have hB' : t * ((2 ^ j : ℤ) : ℝ) / 2 < ⌊t * (2 : ℝ) ^ j / 2⌋ + 1 := by
     rw [hsR]; exact Int.lt_floor_add_one _
-  rw [su_succ, if_pos ⟨j, two_mul j⟩, hA j]
+  rw [su_succ, ite_eq_left ⟨j, two_mul j⟩, hA j]
   exact st06_thm34_acrux t ht1 ht2 (2 ^ j) (hone j) m l k hm hl1 hlm hk
     ⌊t * (2 : ℝ) ^ j / 2⌋ hB hB' a ha
 
@@ -481,12 +481,12 @@ theorem st06_thm34_closed_eps (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2)
         rw [hsR]; exact Int.lt_floor_add_one _
       have hsu1 : su a b ε (1 / 2) m (2 * j + 1)
           = (2 * k + 1) * (m * 2 ^ j + ⌊t * (2 : ℝ) ^ j / 2⌋) + k + l * 2 ^ j := by
-        rw [su_succ, if_pos ⟨j, two_mul j⟩, ih]
+        rw [su_succ, ite_eq_left ⟨j, two_mul j⟩, ih]
         exact st06_thm34_astep_eps t ht1 ht2 (2 ^ j) (hone j) m l k hm hl1 hlm hk
           ⌊t * (2 : ℝ) ^ j / 2⌋ hB hB' a ha ε hεlo hεhi
       have hsu2 : su a b ε (1 / 2) m (2 * (j + 1)) = 2 * m * 2 ^ j + ⌊t * (2 : ℝ) ^ j⌋ := by
         rw [show 2 * (j + 1) = (2 * j + 1) + 1 from by ring, su_succ,
-          if_neg (by simp [parity_simps]), hsu1]
+          ite_eq_right (by simp [parity_simps]), hsu1]
         have := st06_thm34_bcrux t ht1 ht2 (2 ^ j) (hone j) m l k hm hl1 hlm hk
           ⌊t * (2 : ℝ) ^ j / 2⌋ ⌊t * (2 : ℝ) ^ j⌋ hB hB' hC hC' a b ha hb
         rw [show b * ((((2 * k + 1) * (m * 2 ^ j + ⌊t * (2 : ℝ) ^ j / 2⌋) + k + l * 2 ^ j : ℤ) : ℝ) + 1 / 2)
@@ -501,7 +501,7 @@ theorem st06_thm34_closed_eps (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2)
     rw [hsR]; exact Int.floor_le _
   have hB' : t * ((2 ^ j : ℤ) : ℝ) / 2 < ⌊t * (2 : ℝ) ^ j / 2⌋ + 1 := by
     rw [hsR]; exact Int.lt_floor_add_one _
-  rw [su_succ, if_pos ⟨j, two_mul j⟩, hA j]
+  rw [su_succ, ite_eq_left ⟨j, two_mul j⟩, hA j]
   exact st06_thm34_astep_eps t ht1 ht2 (2 ^ j) (hone j) m l k hm hl1 hlm hk
     ⌊t * (2 : ℝ) ^ j / 2⌋ hB hB' a ha ε hεlo hεhi
 

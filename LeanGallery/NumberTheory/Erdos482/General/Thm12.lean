@@ -147,7 +147,7 @@ theorem thm12_caseII_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2) (j : ℕ) (h
         = (j : ℤ) * 2 ^ (k + 1) + (2 * j - 1) * ⌊t * (2 : ℝ) ^ k / 2⌋ + ((j : ℤ) - 1) := by
     intro k hAk
     have hstep : gv a b (1 / 2) (2 * k + 1) = ⌊a * ((gv a b (1 / 2) (2 * k) : ℝ) + 1 / 2)⌋ := by
-      rw [gv_succ, if_pos ⟨k, two_mul k⟩]
+      rw [gv_succ, ite_eq_left ⟨k, two_mul k⟩]
     rw [hstep, hAk]
     exact thm12_caseII_eo t ht1 ht2 j hj a ha k
   -- P_{k+1} from Q_k via the odd→even step (index 2k+1 is Odd)
@@ -159,7 +159,7 @@ theorem thm12_caseII_closed (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t < 2) (j : ℕ) (h
       simp only [Nat.even_add_one, not_not]; exact ⟨k, two_mul k⟩
     have hstep : gv a b (1 / 2) (2 * (k + 1))
         = ⌊b * ((gv a b (1 / 2) (2 * k + 1) : ℝ) + 1 / 2)⌋ := by
-      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, gv_succ, if_neg hodd]
+      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, gv_succ, ite_eq_right hodd]
     rw [hstep, hBk]
     exact thm12_caseII_oe t ht1 ht2 j hj a b ha hb k
   -- P by induction

@@ -137,7 +137,7 @@ theorem thm13_closed (g : ℕ) (hg : 2 ≤ g) (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t
       ((g : ℤ) - 1) * gu g a b ε (2 * k + 1) = (g : ℤ) ^ k - 1 := by
     intro k hAk
     have hstep : gu g a b ε (2 * k + 1) = ⌊a * ((gu g a b ε (2 * k) : ℝ) + ε)⌋ := by
-      rw [gu_succ, if_pos ⟨k, two_mul k⟩]
+      rw [gu_succ, ite_eq_left ⟨k, two_mul k⟩]
     rw [hstep, hAk]
     exact step_eo g hg t ht1 ht2 ε a ha hε0 hε1 k
   -- A_{k+1} from B_k via step_oe (index 2k+1 is Odd)
@@ -148,7 +148,7 @@ theorem thm13_closed (g : ℕ) (hg : 2 ≤ g) (t : ℝ) (ht1 : 1 ≤ t) (ht2 : t
       simp only [Nat.even_add_one, not_not]; exact ⟨k, two_mul k⟩
     have hstep : gu g a b ε (2 * (k + 1))
         = ⌊b * ((gu g a b ε (2 * k + 1) : ℝ) + 1 / ((g : ℝ) - 1))⌋ := by
-      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, gu_succ, if_neg hodd]
+      rw [show 2 * (k + 1) = (2 * k + 1) + 1 from by ring, gu_succ, ite_eq_right hodd]
     rw [hstep]
     exact step_oe g hg t b hb k (gu g a b ε (2 * k + 1)) hBk
   -- A by induction

@@ -121,13 +121,8 @@ theorem continuousAt_cubicGpd (α c0 c1 : ℝ) (p : ℝ × ℝ × ℝ)
   have hBmap : ContinuousAt
       (fun q : ℝ × ℝ × ℝ => q.2.2 - α ^ 2 * q.1
           - α * Int.fract (q.2.1 - α * q.1 + α * c0) + α ^ 2 * c0 + α * c1) p := by
-    apply ContinuousAt.add
-    apply ContinuousAt.add
-    apply ContinuousAt.sub
-    · exact (hcoord3.sub (hcoord.const_mul (α ^ 2)))
-    · exact hfractA.const_mul α
-    · exact continuousAt_const
-    · exact continuousAt_const
+    exact (((hcoord3.sub (hcoord.const_mul (α ^ 2))).sub (hfractA.const_mul α)).add
+      continuousAt_const).add continuousAt_const
   have hfractB : ContinuousAt
       (fun q : ℝ × ℝ × ℝ => Int.fract (q.2.2 - α ^ 2 * q.1
           - α * Int.fract (q.2.1 - α * q.1 + α * c0) + α ^ 2 * c0 + α * c1)) p :=

@@ -51,7 +51,7 @@ lemma ae_eventually_normSq_lt_of_sum_ne_top
       · assumption;
     convert MeasureTheory.measure_limsup_atTop_eq_zero _;
     · infer_instance;
-    · refine' ne_of_lt ( lt_of_le_of_lt ( ENNReal.tsum_le_tsum h_borel_cantelli ) _ );
+    · refine' ne_of_lt ( lt_of_le_of_lt ( tsum_le_tsum h_borel_cantelli ) _ );
       simp_all +decide [ div_eq_mul_inv, ENNReal.tsum_mul_right ];
       exact ENNReal.mul_lt_top ( lt_top_iff_ne_top.mpr hsum ) ( ENNReal.inv_lt_top.mpr ( pos_iff_ne_zero.mpr hc0 ) );
   filter_upwards [ MeasureTheory.measure_eq_zero_iff_ae_notMem.mp h_borel_cantelli ] with x hx;

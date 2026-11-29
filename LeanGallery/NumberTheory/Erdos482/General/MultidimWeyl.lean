@@ -43,9 +43,9 @@ theorem integral_mFourier_eq {d : Type*} [Fintype d] (n : d → ℤ) :
   simp only [hfac]
   by_cases hn : n = 0
   · subst hn; simp
-  · rw [if_neg hn]
+  · rw [ite_eq_right hn]
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hn
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
 
 /-- A sequence on the torus `Tᵈ = d → ℝ/ℤ` is **equidistributed** when the Cesàro averages of every
 continuous test function converge to its integral (product Haar = probability measure). -/
@@ -82,7 +82,7 @@ theorem weyl_criterion_torus {d : Type*} [Fintype d] (x : ℕ → (d → AddCirc
       filter_upwards [eventually_ge_atTop 1] with N hN
       have hNc : (N:ℂ) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hN
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, inv_mul_cancel₀ hNc]
-    · rw [if_neg hk]; exact h k hk
+    · rw [ite_eq_right hk]; exact h k hk
   -- Step 2: the Fourier span (linearity).
   have hspan : ∀ f ∈ Submodule.span ℂ (Set.range (mFourier (d := d))),
       Tendsto (fun N : ℕ => (N:ℂ)⁻¹ * ∑ n ∈ range N, f (x n)) atTop (𝓝 (∫ y, f y ∂volume)) := by

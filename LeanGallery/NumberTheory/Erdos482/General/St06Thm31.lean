@@ -129,7 +129,7 @@ theorem st06_thm31_closed_core (g : ℕ) (hg : 2 ≤ g) (t : ℝ) (ht1 : 1 ≤ t
     intro j hAj
     have hstep : su a b ε ((l : ℝ) / ((g : ℝ) - 1)) m (2 * j + 1)
         = ⌊a * ((su a b ε ((l : ℝ) / ((g : ℝ) - 1)) m (2 * j) : ℝ) + ε)⌋ := by
-      rw [su_succ, if_pos ⟨j, two_mul j⟩]
+      rw [su_succ, ite_eq_left ⟨j, two_mul j⟩]
     rw [hstep, hAj]
     -- the integer Q with (g−1)·Q = l·(k·gʲ − 1)
     obtain ⟨Q, hQ⟩ := hdvdj j
@@ -168,7 +168,7 @@ theorem st06_thm31_closed_core (g : ℕ) (hg : 2 ≤ g) (t : ℝ) (ht1 : 1 ≤ t
     have hodd : ¬ Even (2 * j + 1) := by simp [parity_simps]
     have hstep : su a b ε ((l : ℝ) / ((g : ℝ) - 1)) m (2 * (j + 1))
         = ⌊b * ((su a b ε ((l : ℝ) / ((g : ℝ) - 1)) m (2 * j + 1) : ℝ) + (l : ℝ) / ((g : ℝ) - 1))⌋ := by
-      rw [show 2 * (j + 1) = (2 * j + 1) + 1 from by ring, su_succ, if_neg hodd]
+      rw [show 2 * (j + 1) = (2 * j + 1) + 1 from by ring, su_succ, ite_eq_right hodd]
     rw [hstep]
     -- value:  b·(su(2j+1) + l/(g−1)) = m·g^{j+1} + t·gʲ  (using (g−1)·su(2j+1) = l(k·gʲ−1))
     set v : ℤ := su a b ε ((l : ℝ) / ((g : ℝ) - 1)) m (2 * j + 1) with hv
@@ -353,8 +353,7 @@ theorem st06_example11_from_thm31 (n : ℕ) (hn : 1 ≤ n) :
     n hn
   -- the recurrence-argument shift `↑2/(↑3−1)` is `1`
   rw [show ((2 : ℤ) : ℝ) / (((3 : ℕ) : ℝ) - 1) = 1 by norm_num] at key
-  -- v4.31's `convert` over-splits the `(3:ℝ)`-vs-`↑3` coercion into extra goals; close them
-  convert key using 2 <;> rfl
+  convert key using 2
 
 /-! ## Subcone `𝒟₁` (cone `𝒜₁`: `l < 0`) — shows the master handles negative `l` -/
 

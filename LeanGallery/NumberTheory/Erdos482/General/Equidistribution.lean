@@ -202,7 +202,7 @@ theorem weyl_criterion (x : ℕ → AddCircle (1:ℝ))
       filter_upwards [eventually_ge_atTop 1] with N hN
       have hNc : (N:ℂ) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hN
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one, inv_mul_cancel₀ hNc]
-    · rw [if_neg hk]; exact h k hk
+    · rw [ite_eq_right hk]; exact h k hk
   -- Step 2: the property holds on the Fourier span (linearity).
   have hspan : ∀ f ∈ Submodule.span ℂ (Set.range (fourier (T := (1:ℝ)))),
       Tendsto (fun N : ℕ => (N:ℂ)⁻¹ * ∑ n ∈ range N, f (x n)) atTop (𝓝 (∫ y, f y ∂haarAddCircle)) := by
