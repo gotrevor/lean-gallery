@@ -6,6 +6,7 @@ Authors: Trevor Morris
 import LeanGallery.Combinatorics.Erdos880.Construction
 import LeanGallery.Combinatorics.Erdos880.Delta
 import LeanGallery.Combinatorics.Erdos880.Thm9
+import LeanGallery.Combinatorics.Erdos880.Thm10
 
 /-!
 # Erdős #880 — the designated statement (AUDIT SURFACE)
@@ -217,5 +218,30 @@ theorem erdos_880_thm4_delta_transition (h : ℕ) (hh : 3 ≤ h) :
       (constA_unboundedGaps_L h hh),
     lt_of_le_of_lt (Delta_le_one_of_cofinite (constA_isRestrictedBasis h hh))
       (by exact_mod_cast ENat.natCast_lt_top 1)⟩
+
+/-! ### HHP07 Theorem 10 — the conditional density transfer (the final HHP07 result)
+
+The only HHP07 theorem that is **conditional**, exactly as in the paper, on the OPEN Conjecture 2
+(`Conjecture2`). Its proof cites the **two Kneser theorems**, absent from mathlib (the density form on
+`ℤ`, and the finite form on `ℤ/gℤ`); their raw content is the named hypothesis `Prop`
+`KneserDensityResidue` (see `Thm10.lean`), taken as a second explicit hypothesis rather than an axiom.
+Everything downstream of Kneser — the `g ≤ jh` arithmetic, the affine descent of `Δ` and the `k`/`k₁`
+`sInf` framing — is proven (`Thm10.lean`), and the prime-modulus case of Kneser's density clause is
+proven too (`DensityKneser.lean`). -/
+
+/-- **HHP07 Theorem 10** (conditional on Conjecture 2 and the cited Kneser input): for `0 < β ≤ 1` and
+`h ≥ 1`, `k₁(β, h) ≤ k(⌈(1/β)(1 + 1/h)⌉ · h)`. -/
+theorem erdos_880_thm10' (hK : KneserDensityResidue) (hC : Conjecture2)
+    {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) {h : ℕ} (hh : 1 ≤ h) :
+    k1Fun β h ≤ kFun (⌈(1 / β) * (1 + 1 / (h : ℝ))⌉₊ * h) :=
+  erdos_880_thm10 hK hC hβ hβ1 hh
+
+/-- **The full `k`/`k₁` sandwich** (Theorem 10 + its unconditional lower companion): under the same two
+hypotheses, `k(h) ≤ k₁(β, h) ≤ k(⌈(1/β)(1 + 1/h)⌉ · h)` for `0 < β ≤ 1`, `h ≥ 1`. The lower bound is
+unconditional (no Kneser); the upper is Theorem 10. -/
+theorem erdos_880_thm10_sandwich' (hK : KneserDensityResidue) (hC : Conjecture2)
+    {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1) {h : ℕ} (hh : 1 ≤ h) :
+    kFun h ≤ k1Fun β h ∧ k1Fun β h ≤ kFun (⌈(1 / β) * (1 + 1 / (h : ℝ))⌉₊ * h) :=
+  erdos_880_thm10_sandwich hK hC hβ hβ1 hh
 
 end LeanGallery.Combinatorics.Erdos880

@@ -10,6 +10,8 @@ import LeanGallery.Combinatorics.Erdos880.Delta
 import LeanGallery.Combinatorics.Erdos880.Sunflower
 import LeanGallery.Combinatorics.Erdos880.Thm9
 import LeanGallery.Combinatorics.Erdos880.Kneser
+import LeanGallery.Combinatorics.Erdos880.Thm10
+import LeanGallery.Combinatorics.Erdos880.DensityKneser
 import LeanGallery.Combinatorics.Erdos880.Statement
 import LeanGallery.Combinatorics.Erdos880.AxiomGuard
 
