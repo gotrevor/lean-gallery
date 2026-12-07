@@ -5,6 +5,7 @@ Authors: Trevor Morris
 -/
 import LeanGallery.Combinatorics.Erdos880.Statement
 import LeanGallery.Combinatorics.Erdos880.Kneser
+import LeanGallery.Combinatorics.Erdos880.DensityKneser
 
 /-!
 # Axiom guard (regression test)
@@ -106,6 +107,99 @@ namespace LeanGallery.Combinatorics.Erdos880
  Classical.choice,
  Quot.sound] -/
 #guard_msgs in #print axioms erdos_880_thm4_delta_transition
+
+-- HHP07 Theorem 10 (CONDITIONAL on the OPEN Conjecture 2 and on the cited Kneser input). Both are
+-- named hypothesis `Prop`s (`Conjecture2`, `KneserDensityResidue`), not axioms, so the headline and
+-- everything downstream (the `g ≤ jh` arithmetic, affine Δ-descent, and the k/k₁ sInf framing) are
+-- trust-base only. This guard pins that no axiom (and no sorryAx) enters.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.erdos_880_thm10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms erdos_880_thm10
+
+-- The k/k₁ sandwich (Thm 10 + its unconditional lower companion), under the same two hypotheses.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.erdos_880_thm10_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms erdos_880_thm10_sandwich
+
+-- The Kneser-dependent reduction, a theorem from `KneserDensityResidue` with `g ≤ jh` derived in-proof.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.thm10_kneser_descent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms thm10_kneser_descent
+
+-- The LOWER half of the sandwich, k(h) ≤ k₁(β,h), is UNCONDITIONAL (no Kneser input).
+/-- info: 'LeanGallery.Combinatorics.Erdos880.kFun_le_k1Fun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms kFun_le_k1Fun
+
+-- The affine descent of Δ (the core of Theorem 10's downstream half).
+/-- info: 'LeanGallery.Combinatorics.Erdos880.Delta_descent_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Delta_descent_lt_top
+
+-- The `g ≤ jh` modulus bookkeeping of density-Kneser.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.kneser_g_le_of_density' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms kneser_g_le_of_density
+
+-- Sumset composition `j·(h·A) = (jh)·A` (the paper's `jB = jhA`).
+/-- info: 'LeanGallery.Combinatorics.Erdos880.sumset_sumset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms sumset_sumset
+
+-- Affine descent of the ordinary sumset `k·(a₀+g·A₁) = k·a₀ + g·(k·A₁)`.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.sumset_affine_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms sumset_affine_image
+
+-- The AP→ℕ cofinite descent: `jhA` cofinite within its mod-g AP ⟹ `jhA₁ ∼ ℕ`.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.cofinite_of_finite_ap_diff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms cofinite_of_finite_ap_diff
+
+-- Lower-density substrate: a set containing an AP / a g-periodic set has density ≥ 1/g; the j-fold
+-- sumset of a g-periodic set is g-periodic; exact density of a residue class (1/g), of a union of
+-- residue classes (|R|/g), and of any g-periodic set.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_ge_inv_of_AP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_ge_inv_of_AP
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_ge_inv_of_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_ge_inv_of_periodic
+/-- info: 'LeanGallery.Combinatorics.Erdos880.sumset_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms sumset_periodic
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_residueClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_residueClass
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_unionResidues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_unionResidues
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_periodic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_periodic
+
+-- The density-Kneser clause (a) reduced to a finite residue-cardinality inequality: for g-periodic B,
+-- |res(jB)| ≥ j·|res B| − (j−1) ⟹ j·d(B) − (j−1)/g ≤ d(jB).
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_sumset_ge_of_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_sumset_ge_of_card
+
+-- Residue bridge (`DensityKneser.lean`): res(jB) = the j-fold ℤ/gℤ sumset of res(B), the card bridge
+-- to the ℕ-residue filter, and the exact density d(jB) = |iterAdd(resZ B) j|/g.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.resZ_sumset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms resZ_sumset
+/-- info: 'LeanGallery.Combinatorics.Erdos880.resZ_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms resZ_card_eq
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_sumset_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_sumset_eq
+
+-- The density-Kneser clause (a) PROVEN for prime modulus (non-saturating), and its unconditional
+-- strengthening min(1, j·d(B)−(j−1)/p) ≤ d(jB): the prime-modulus case of `KneserDensityResidue`'s
+-- density clause, from iterated Cauchy–Davenport.
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_sumset_ge_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_sumset_ge_prime
+/-- info: 'LeanGallery.Combinatorics.Erdos880.lowerDensity_sumset_ge_prime_min' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms lowerDensity_sumset_ge_prime_min
 
 -- The Dyson e-transform engine of finite Kneser: the two invariants — sumset only shrinks, and
 -- |s|+|t| is preserved — proven kernel-pure.
